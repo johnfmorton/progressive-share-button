@@ -95,6 +95,7 @@ The component accepts the following attributes:
 | smart-share | boolean | false | Accepts `0`, `false`, `1`, or `true`. If `true`, the component concatenate the `title`, `text`, and `url` into a single string. See the [_Why use smart-share_](#why-use-the-smart-share-feature) section below for more information. |
 | icon-size | string or int | 24 | The size of the SVG share icon. The icon is rendered in a square. If an integer is passed, the component assumes the value is given in pixels, `24` becomes `24px`, but you may also pass a string with a valid CSS size, like `1rem`. |
 | os | string or null | auto | Set to `android`, `ios`, or `windows` to override the automatic detection of the user's operating system. This setting is useful during development with the `debug` option. For production, leaving it unset or set to `auto` will provide the best user experience for end users. |
+| label | string | Share | The button's accessible name, read by screen readers in place of the icon. Change it to translate the component or to say more, like `Share this article`. It isn't shown on screen. If you put your own text in the component's slot, that text becomes the name instead. |
 | debug | boolean | false | Accepts `0`, `false`, `1`, or `true`. If `true` is passed, the share icon will be displayed even if the Web Share API is not supported in the browser. The share behavior will *not* open the share dialog but, but instead will pass the data to be shared to the console for debugging. No custom events will be fired. |
 
 ## Styling
@@ -107,7 +108,8 @@ The basic Shadow DOM strutcture of the component is as follows:
 <progressive-share-button>
   <button part="shareButton">
     <slot>
-      <svg part="shareIcon">
+      <span class="label">Share</span> <!-- visually hidden, from the label attribute -->
+      <svg part="shareIcon" aria-hidden="true">
         <!-- content of SVG here -->
       </svg>
     </slot>

@@ -1,6 +1,6 @@
 /**
  * name: progressive-share-button
- * version: v1.0.7
+ * version: v1.1.0
  * description: A web componet that creates a OS-native share button.
  * author: John F. Morton <john@johnfmorton.com> (https://supergeekery.com)
  * repository: https://github.com/johnfmorton/progressive-share-button
@@ -52,12 +52,32 @@
                       margin: 0;
                       cursor: pointer;
                     }
+                    /* all: unset drops the browser's focus ring; put one back.
+                       Pages can restyle it with ::part(shareButton):focus-visible */
+                    button:focus-visible {
+                      outline: 2px solid currentColor;
+                      outline-offset: 2px;
+                    }
+                    .label {
+                      position: absolute;
+                      width: 1px;
+                      height: 1px;
+                      padding: 0;
+                      margin: -1px;
+                      overflow: hidden;
+                      clip: rect(0, 0, 0, 0);
+                      white-space: nowrap;
+                      border: 0;
+                    }
                   </style>
                   <button part="shareButton">
                   <slot>
+                  <span class="label"></span>
                   ${_whichIcon(this.osOverride())}
                   </slot>
                   </button>`;
+					const label = this.shadowRoot.querySelector(".label");
+					if (label) label.textContent = this.getAttribute("label")?.trim() || "Share";
 					this.addEventListener("click", this.boundShare);
 				}
 			} else console.warn("ProgressiveShareButton disabled due to lack of Web Share API support on this browser.");
@@ -109,9 +129,9 @@
 		if (!customElements.get("progressive-share-button")) customElements.define("progressive-share-button", ProgressiveShareButtonClass);
 		return true;
 	};
-	var androidShareIcon = "<svg part=\"shareIcon\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 117 117\" class=\"icon\"><title>Share icon</title><desc>Circle with smaller circles radiating out</desc><path d=\"m78,74.75c-4.9,0-9.3,2.13-12.36,5.49l-24.05-13.5c1.06-2.19,1.67-4.64,1.67-7.24s-.58-4.91-1.58-7.06l25.06-14.09c2.98,2.72,6.93,4.4,11.27,4.4,9.24,0,16.75-7.51,16.75-16.75s-7.51-16.75-16.75-16.75-16.75,7.51-16.75,16.75c0,2.89.73,5.61,2.03,7.98l-24.73,13.91c-3.05-3.16-7.32-5.14-12.04-5.14-9.24,0-16.75,7.51-16.75,16.75s7.51,16.75,16.75,16.75c4.66,0,8.87-1.91,11.91-4.99l24.22,13.6c-.88,2.04-1.38,4.28-1.38,6.64,0,9.24,7.51,16.75,16.75,16.75s16.75-7.51,16.75-16.75-7.51-16.75-16.75-16.75Zm0-60c6.2,0,11.25,5.05,11.25,11.25s-5.05,11.25-11.25,11.25-11.25-5.05-11.25-11.25,5.05-11.25,11.25-11.25Zm-51.5,56c-6.2,0-11.25-5.05-11.25-11.25s5.05-11.25,11.25-11.25,11.25,5.05,11.25,11.25-5.05,11.25-11.25,11.25Zm51.5,32c-6.2,0-11.25-5.05-11.25-11.25s5.05-11.25,11.25-11.25,11.25,5.05,11.25,11.25-5.05,11.25-11.25,11.25Z\"/></svg>";
-	var iosShareIcon = "<svg part=\"shareIcon\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 117 117\" class=\"icon\"><title>Share icon</title><desc>Square with upward arrow</desc><path d=\"m92.32,34.13h-23.38v5.28h23.38c1.72,0,3.04,1.32,3.04,2.91v58.77c0,1.58-1.32,2.91-3.04,2.91H24.43c-1.72,0-3.04-1.32-3.04-2.9v-58.64c0-1.58,1.32-2.91,3.04-2.91h20.74v-5.28h-20.74c-4.62,0-8.32,3.7-8.32,8.19v58.77c0,4.49,3.7,8.19,8.32,8.19h67.88c4.62,0,8.32-3.7,8.32-8.19v-58.77c0-4.62-3.7-8.32-8.32-8.32h.01Z\" style=\"stroke-width:0px;\"/><path d=\"m55.73,9.56v69.21h5.28V9.56l13.6,10.04,3.17-4.23L58.37.98l-19.41,14.4,3.17,4.23,13.6-10.04h0Z\" /></svg>";
-	var winShareIcon = "<svg part=\"shareIcon\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 117 117\" class=\"icon\"><title>Share icon</title><desc>Square with arrow coming out to the right</desc><polygon points=\"91.23 109.42 6.46 109.42 6.46 38.04 12.46 38.04 12.46 103.42 85.23 103.42 85.23 93.05 91.23 93.05 91.23 109.42\" style=\"stroke-width:0px;\"/><path d=\"m79.5,86.98v-20.93c-7.62.28-28.89,2.31-46.16,15.73l-5.47,4.25.64-6.9c4-43.17,39.92-47.46,50.99-47.74V10.1l37.95,38.49-37.95,38.39Zm.62-49.64c-8.39,0-38.1,2.39-44.67,35.65,21.84-13.77,46.06-13.01,47.17-12.97l2.88.11v12.24l23.52-23.79-23.52-23.86v12.92l-3.23-.24c-.21-.01-.97-.06-2.15-.06Z\" /></svg>";
+	var androidShareIcon = "<svg part=\"shareIcon\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 117 117\" class=\"icon\"><path d=\"m78,74.75c-4.9,0-9.3,2.13-12.36,5.49l-24.05-13.5c1.06-2.19,1.67-4.64,1.67-7.24s-.58-4.91-1.58-7.06l25.06-14.09c2.98,2.72,6.93,4.4,11.27,4.4,9.24,0,16.75-7.51,16.75-16.75s-7.51-16.75-16.75-16.75-16.75,7.51-16.75,16.75c0,2.89.73,5.61,2.03,7.98l-24.73,13.91c-3.05-3.16-7.32-5.14-12.04-5.14-9.24,0-16.75,7.51-16.75,16.75s7.51,16.75,16.75,16.75c4.66,0,8.87-1.91,11.91-4.99l24.22,13.6c-.88,2.04-1.38,4.28-1.38,6.64,0,9.24,7.51,16.75,16.75,16.75s16.75-7.51,16.75-16.75-7.51-16.75-16.75-16.75Zm0-60c6.2,0,11.25,5.05,11.25,11.25s-5.05,11.25-11.25,11.25-11.25-5.05-11.25-11.25,5.05-11.25,11.25-11.25Zm-51.5,56c-6.2,0-11.25-5.05-11.25-11.25s5.05-11.25,11.25-11.25,11.25,5.05,11.25,11.25-5.05,11.25-11.25,11.25Zm51.5,32c-6.2,0-11.25-5.05-11.25-11.25s5.05-11.25,11.25-11.25,11.25,5.05,11.25,11.25-5.05,11.25-11.25,11.25Z\"/></svg>";
+	var iosShareIcon = "<svg part=\"shareIcon\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 117 117\" class=\"icon\"><path d=\"m92.32,34.13h-23.38v5.28h23.38c1.72,0,3.04,1.32,3.04,2.91v58.77c0,1.58-1.32,2.91-3.04,2.91H24.43c-1.72,0-3.04-1.32-3.04-2.9v-58.64c0-1.58,1.32-2.91,3.04-2.91h20.74v-5.28h-20.74c-4.62,0-8.32,3.7-8.32,8.19v58.77c0,4.49,3.7,8.19,8.32,8.19h67.88c4.62,0,8.32-3.7,8.32-8.19v-58.77c0-4.62-3.7-8.32-8.32-8.32h.01Z\" style=\"stroke-width:0px;\"/><path d=\"m55.73,9.56v69.21h5.28V9.56l13.6,10.04,3.17-4.23L58.37.98l-19.41,14.4,3.17,4.23,13.6-10.04h0Z\" /></svg>";
+	var winShareIcon = "<svg part=\"shareIcon\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 117 117\" class=\"icon\"><polygon points=\"91.23 109.42 6.46 109.42 6.46 38.04 12.46 38.04 12.46 103.42 85.23 103.42 85.23 93.05 91.23 93.05 91.23 109.42\" style=\"stroke-width:0px;\"/><path d=\"m79.5,86.98v-20.93c-7.62.28-28.89,2.31-46.16,15.73l-5.47,4.25.64-6.9c4-43.17,39.92-47.46,50.99-47.74V10.1l37.95,38.49-37.95,38.39Zm.62-49.64c-8.39,0-38.1,2.39-44.67,35.65,21.84-13.77,46.06-13.01,47.17-12.97l2.88.11v12.24l23.52-23.79-23.52-23.86v12.92l-3.23-.24c-.21-.01-.97-.06-2.15-.06Z\" /></svg>";
 	var _guessOs = () => {
 		const userAgent = navigator.userAgent;
 		if (/iPhone|iPad|iPod/.test(userAgent)) return "iOS";
