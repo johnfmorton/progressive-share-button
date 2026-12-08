@@ -16,6 +16,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `jsr.json` now ships only the source, README, LICENSE and README image, instead of every file not ignored by git
 
+### Fixed
+
+- Typo in the package description ("componet", "a OS-native"), shown on npm and in the `dist/` file banners
+
 ## [1.1.0] - 2026-12-08
 
 ### Added
