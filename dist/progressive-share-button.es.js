@@ -1,7 +1,7 @@
 /**
  * name: progressive-share-button
  * version: v1.1.1
- * description: A web componet that creates a OS-native share button.
+ * description: A web component that creates an OS-native share button.
  * author: John F. Morton <john@johnfmorton.com> (https://supergeekery.com)
  * repository: https://github.com/johnfmorton/progressive-share-button
  */
