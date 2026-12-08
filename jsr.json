@@ -1,6 +1,6 @@
 {
   "name": "@johnfmorton/progressive-share-button",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "exports": "./lib/progressive-share-button.ts",
   "publish": {
     "include": ["lib/progressive-share-button.ts", "README.md", "LICENSE", "img/button-examples.png"]
