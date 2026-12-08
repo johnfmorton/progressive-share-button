@@ -1,0 +1,27 @@
+# Publishes to JSR from CI so the package gets a provenance attestation.
+# Requires the GitHub repo to be linked in the JSR package settings.
+name: Publish to JSR
+
+on:
+  # Runs when a GitHub release is published
+  release:
+    types: [published]
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # OIDC token JSR uses for auth and provenance
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Publish to JSR
+        run: npx jsr publish
