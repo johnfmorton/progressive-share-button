@@ -13,6 +13,10 @@ export default defineConfig({
             fileName: (format) => `progressive-share-button.${format}.js`,
         },
         minify: false,
+        // Doc comments ship in the .d.ts for editors; keep them out of the JS
+        rolldownOptions: {
+            output: { comments: { jsdoc: false } },
+        },
   },
   define: {
       __APP_VERSION__: JSON.stringify(pkg.version),

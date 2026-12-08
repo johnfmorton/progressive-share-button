@@ -43,4 +43,6 @@ Per `prettier.config.js`: 4-space indentation, single quotes, no semicolons, tra
 
 ## Publishing
 
-The library is published to both NPM and JSR manually. The only GitHub Actions workflow (`.github/workflows/ghpages.yaml`) builds the demo page and deploys it to GitHub Pages on push to main.
+The library is published to NPM manually. JSR is published by `.github/workflows/jsr-publish.yaml` when a GitHub release is published (or run manually), which gives the package a provenance attestation; `jsr.json` limits the files that ship. `.github/workflows/ghpages.yaml` builds the demo page and deploys it to GitHub Pages on push to main.
+
+Exported symbols carry JSDoc because JSR scores packages on symbol documentation; keep it when adding or changing exports.
