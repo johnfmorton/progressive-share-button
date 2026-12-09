@@ -7,6 +7,12 @@ html.theme-transition *::after {
     transition-delay: 0s !important;
 }
 
+/* Chromium can leave scrolling code blocks painted in the old theme's colors
+   when the transition is cut off, so they switch instantly instead */
+html.theme-transition .code-block {
+    transition: none !important;
+}
+
 /* Demo section cards */
 .demo-section {
     @apply bg-white rounded-xl p-6 shadow-sm border border-zinc-200;
